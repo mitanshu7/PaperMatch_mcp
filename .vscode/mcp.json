@@ -1,0 +1,17 @@
+// https://code.visualstudio.com/docs/copilot/customization/mcp-servers
+{
+  "servers": {
+    "papermatch": {
+      "type": "stdio",
+      "command": "~/.local/bin/uv",
+      "args": [
+        "--directory",
+        "/home/mitanshu/Work/Codes/PaperMatch_mcp",
+        "run",
+        "main.py"
+      ]
+
+    }
+  }
+}
+
