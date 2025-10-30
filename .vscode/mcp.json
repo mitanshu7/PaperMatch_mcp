@@ -1,16 +1,9 @@
 // https://code.visualstudio.com/docs/copilot/customization/mcp-servers
 {
   "servers": {
+    // For remote server over streamable http
     "papermatch": {
-      "type": "stdio",
-      "command": "~/.local/bin/uv",
-      "args": [
-        "--directory",
-        "/home/mitanshu/Work/Codes/PaperMatch_mcp",
-        "run",
-        "main.py"
-      ]
-
+        "url": "http://0.0.0.0:8080/mcp",
     }
   }
 }

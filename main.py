@@ -3,7 +3,7 @@ import requests
 import logging
 
 # Initialize FastMCP server
-mcp = FastMCP("papermatch")
+mcp = FastMCP("papermatch", host="0.0.0.0", port=8010)
 
 def format_papermatch_results(papers: list) -> str:
     """
@@ -58,13 +58,9 @@ def search_papermatch(text: str, filter: str = "") -> str:
     results = response.json()
 
     formatted_results = format_papermatch_results(results)
-    return formatted_results
-
-
-def main():
-    # Initialize and run the server
-    mcp.run(transport="stdio")
+    return formatted_results    
 
 
 if __name__ == "__main__":
-    main()
+    # Initialize and run the server
+    mcp.run(transport="streamable-http")
