@@ -5,6 +5,8 @@ import logging
 # Initialize FastMCP server
 mcp = FastMCP("papermatch", host="0.0.0.0", port=8010)
 
+PAPERMATCH_API_URL = "https://api.papermatch.me/search"
+
 def format_papermatch_results(papers: list) -> str:
     """
     Formats a list of arXiv-style metadata responses into a clean text block
@@ -31,7 +33,24 @@ def format_papermatch_results(papers: list) -> str:
     # Join all papers into one LLM-friendly text block
     return "\n".join(formatted_entries)
 
-PAPERMATCH_API_URL = "https://api.papermatch.me/search"
+# call papermatch
+def call_papermatch(text: str, filter: str = "") -> dict|None:
+    
+    try:
+        # Format the inputs
+        data = {"text": text, "filter": filter}
+
+        # Make the request
+        response = requests.post(url=PAPERMATCH_API_URL, json=data)
+
+        logging.info(f"{PAPERMATCH_API_URL} called with {data}")
+
+        results = response.json()
+
+        return results
+    except Exception as e:
+        logging.error(f"Error calling PaperMatch API: {e}")
+        return None
 
 
 @mcp.tool()
@@ -47,18 +66,14 @@ def search_papermatch(text: str, filter: str = "") -> str:
         Similar papers on text input, filtered by year.
     """
 
-    # Format the inputs
-    data = {"text": text, "filter": filter}
+    results = call_papermatch(text, filter)
 
-    # Make the request
-    response = requests.post(url=PAPERMATCH_API_URL, json=data)
-
-    logging.info(f"{PAPERMATCH_API_URL} called with {data}")
-
-    results = response.json()
+    if results is None:
+        return "No results found or error occurred."
 
     formatted_results = format_papermatch_results(results)
-    return formatted_results    
+
+    return formatted_results
 
 
 if __name__ == "__main__":
