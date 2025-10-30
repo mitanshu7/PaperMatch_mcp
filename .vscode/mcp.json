@@ -3,7 +3,7 @@
   "servers": {
     // For remote server over streamable http
     "papermatch": {
-        "url": "http://0.0.0.0:8080/mcp",
+        "url": "https://mcp.papermatch.me/mcp"
     }
   }
 }
